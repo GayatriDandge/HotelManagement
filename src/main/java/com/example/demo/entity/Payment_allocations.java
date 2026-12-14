@@ -3,6 +3,7 @@ package com.example.demo.entity;
 import java.sql.Timestamp;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Column;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,7 +17,9 @@ public class Payment_allocations {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int allocation_id;
+	@Column(name = "payment_id", insertable = false, updatable = false)
 	private int payment_id;
+	@Column(name = "invoice_id", insertable = false, updatable = false)
 	private int invoice_id;
 	private int allocated_amount;
 	private Timestamp allocated_at;

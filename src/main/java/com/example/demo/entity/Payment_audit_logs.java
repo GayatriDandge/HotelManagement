@@ -6,6 +6,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Column;
 
 @Entity
 public class Payment_audit_logs {
@@ -13,7 +17,11 @@ public class Payment_audit_logs {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int log_id;
+	@Column(name = "payment_id", insertable = false, updatable = false)
 	private int payment_id;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "payment_id", nullable = false)
+	private Payments payments;
 	private String action;
 	private String old_status;
 	private String new_status;
@@ -25,6 +33,12 @@ public class Payment_audit_logs {
 	}
 	public void setLog_id(int log_id) {
 		this.log_id = log_id;
+	}
+	public Payments getPayments() {
+		return payments;
+	}
+	public void setPayments(Payments payments) {
+		this.payments = payments;
 	}
 	public int getPayment_id() {
 		return payment_id;
