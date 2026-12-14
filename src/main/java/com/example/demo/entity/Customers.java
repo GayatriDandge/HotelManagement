@@ -3,34 +3,31 @@ package com.example.demo.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "customers")
 public class Customers {
 
-	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
-	private int customer_id;
-	private String full_name;
-	private String email;
-	private String phone;
-	private String address;
-	private String created_at;
-	private String updated_at;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int customer_id;
+
+    private String full_name;
+    private String email;
+    private String phone;
+    private String address;
+    private String created_at;
+    private String updated_at;
+
+    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
+    private List<bookings> bookings = new ArrayList<>();
+
 	
-	@OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
-	private List<Booking> bookings = new ArrayList<>();
-	
-	
-	public List<Booking> getBookings() {
+	public List<bookings> getBookings() {
 		return bookings;
 	}
-	public void setBookings(List<Booking> bookings) {
+	public void setBookings(List<bookings> bookings) {
 		this.bookings = bookings;
 	}
 	public int getCustomer_id() {

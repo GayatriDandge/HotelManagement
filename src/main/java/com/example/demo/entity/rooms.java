@@ -5,28 +5,26 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 @Entity
+@Table(name = "rooms")
 public class rooms {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private long room_id;
-	private String room_number;
-	private String room_type;
-	private BigDecimal price_per_night;
-	private String room_status;
-	private String description;
-	private OffsetDateTime created_at;
-	
-	@OneToMany(mappedBy = "room") 
-	private List<bookings> bookings = new ArrayList<>();
-	
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long room_id;
+
+    private String room_number;
+    private String room_type;
+    private BigDecimal price_per_night;
+    private String room_status;
+    private String description;
+    private OffsetDateTime created_at;
+
+    @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
+    private List<bookings> bookings = new ArrayList<>();
+
 	public long getRoom_id() {
 		return room_id;
 	}
