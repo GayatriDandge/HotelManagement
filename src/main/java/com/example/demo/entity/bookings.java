@@ -30,6 +30,10 @@ public class bookings {
 	@ManyToOne(optional = false) 
 	@JoinColumn(name = "room_id", nullable = false) 
 	private rooms room;
+
+	@ManyToOne
+    @JoinColumn(name = "customer_id")
+    private Customers customer;
 	
 	public long getBookin_id() {
 		return bookin_id;
