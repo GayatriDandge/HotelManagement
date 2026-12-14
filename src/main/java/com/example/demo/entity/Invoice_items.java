@@ -1,3 +1,4 @@
+
 package com.example.demo.entity;
 
 import jakarta.persistence.Entity;
@@ -17,7 +18,6 @@ public class Invoice_items {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long item_id;
 
-    private long invoice_id;
     private String item_name;
     private String item_type;
     private int quantity;
@@ -28,6 +28,54 @@ public class Invoice_items {
     @JoinColumn(name = "invoice_id", nullable = false)
     private Invoices invoice;
 
+    public long getItem_id() {
+        return item_id;
+    }
+
+    public void setItem_id(long item_id) {
+        this.item_id = item_id;
+    }
+
+    public String getItem_name() {
+        return item_name;
+    }
+
+    public void setItem_name(String item_name) {
+        this.item_name = item_name;
+    }
+
+    public String getItem_type() {
+        return item_type;
+    }
+
+    public void setItem_type(String item_type) {
+        this.item_type = item_type;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public int getUnit_price() {
+        return unit_price;
+    }
+
+    public void setUnit_price(int unit_price) {
+        this.unit_price = unit_price;
+    }
+
+    public int getTotal_price() {
+        return total_price;
+    }
+
+    public void setTotal_price(int total_price) {
+        this.total_price = total_price;
+    }
+
     public Invoices getInvoice() {
         return invoice;
     }
@@ -35,7 +83,4 @@ public class Invoice_items {
     public void setInvoice(Invoices invoice) {
         this.invoice = invoice;
     }
-
-    // Generate getters and setters for remaining fields using STS:
-    // Right-click → Source → Generate Getters and Setters
 }
