@@ -27,7 +27,7 @@ public class Payment_allocations {
 	private Payments payments; 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "invoice_id", nullable = false) 
-	private Invoice invoice;
+	private Invoices invoice;
 	
 	public int getAllocation_id() {
 		return allocation_id;
